@@ -1,6 +1,6 @@
 /* Build 26.10.28.1 12:58PM */
 /*****************************************************************************
- *   ELW8BTEL.CPP                  8Ball for Teleconference - the module     *
+ *   ANX8BTEL.CPP                  8Ball for Teleconference - the module     *
  *                                                                           *
  *   Copyright (C) 2026 Elwynor Technologies.                                *
  *   Originally HOTELeconference 8Ball (ANXH8BAL) by Randall R. Spangler,    *
@@ -30,10 +30,10 @@
 #include "E8_TLC.H"
 #include "E8_SET.H"
 #include "E8_UTIL.H"
-#include "ELW8BTEL.H"                /* message numbers, from ELW8BTEL.MST   */
+#include "ANX8BTEL.H"                /* message numbers, from ANX8BTEL.MST   */
 
 extern "C" {
-VOID EXPORT init__elw8btel(VOID);
+VOID EXPORT init__anx8btel(VOID);
 }
 
 static VOID e8start(VOID);
@@ -45,7 +45,7 @@ static SHORT e8cmd(LPCMDPARAM param);
 /* The module block.  Only the logon, hang-up and shut-down routines are   */
 /* used: users never "enter" this module, they use it from Teleconference. */
 static struct module e8mod = {
-     "",                             /* name, filled in from ELW8BTEL.MDF    */
+     "",                             /* name, filled in from ANX8BTEL.MDF    */
      e8lon,                          /* logon: clear this channel's timer    */
      NULL,                           /* input (not used)                     */
      NULL,                           /* status input (not used)              */
@@ -61,7 +61,7 @@ static struct module e8mod = {
 /* must stay put for the life of the board (tlcdyncm.cpp).                  */
 static CMDSTRUCT e8cmdst;
 
-static HMCVFILE e8mb = NULL;         /* ELW8BTEL.MCV                         */
+static HMCVFILE e8mb = NULL;         /* ANX8BTEL.MCV                         */
 static LONG *lastuse = NULL;         /* per channel: time of last use        */
 
 /* Values for the text variables.  Each is filled in just before the       */
@@ -89,7 +89,7 @@ static CHAR *tv_setnum(VOID)   { return(tvsetnum); }
 static CHAR *tv_setnam(VOID)   { return(tvsetnam); }
 static CHAR *tv_setval(VOID)   { return(tvsetval); }
 static CHAR *tv_setrng(VOID)   { return(tvsetrng); }
-static CHAR *tv_version(VOID)  { return((CHAR *)ELW8BTEL_VERSION); }
+static CHAR *tv_version(VOID)  { return((CHAR *)ANX8BTEL_VERSION); }
 static CHAR *tv_cmd(VOID)      { return((CHAR *)E8_CMDWORD); }
 
 static CHAR *
@@ -106,11 +106,11 @@ static CHAR buf[8];
  ***************************************************************************/
 
 VOID EXPORT
-init__elw8btel(VOID)
+init__anx8btel(VOID)
 {
-     stzcpy(e8mod.descrp, gmdnam("ELW8BTEL.MDF"), MNMSIZ);
+     stzcpy(e8mod.descrp, gmdnam("ANX8BTEL.MDF"), MNMSIZ);
      register_module(&e8mod);
-     e8mb = opnmsg("ELW8BTEL.MCV");
+     e8mb = opnmsg("ANX8BTEL.MCV");
      lastuse = (LONG *)alczer(nterms * sizeof(LONG));
      srand((unsigned)time(NULL));
 
@@ -134,7 +134,7 @@ init__elw8btel(VOID)
      e8set_open();
 
      if (!e8tlc_bind()) {
-          shocst("8BALL NOT STARTED", "v%s: %s", ELW8BTEL_VERSION, e8tlc_error());
+          shocst("8BALL NOT STARTED", "v%s: %s", ANX8BTEL_VERSION, e8tlc_error());
           return;
      }
      /* The command is added once every module has started (the board's    */
@@ -155,12 +155,12 @@ e8start(VOID)
      e8cmdst.bTOnly = FALSE;         /* web Teleconference users too         */
      e8cmdst.docmdfunc = e8cmd;
      if (!e8tlc_register(&e8cmdst)) {
-          shocst("8BALL NOT STARTED", "v%s: %s", ELW8BTEL_VERSION,
+          shocst("8BALL NOT STARTED", "v%s: %s", ANX8BTEL_VERSION,
                  "Teleconference refused the 8BALL command");
           return;
      }
      shocst("8BALL FOR TELECONFERENCE", "v%s loaded (command %s)",
-            ELW8BTEL_VERSION, E8_CMDWORD);
+            ANX8BTEL_VERSION, E8_CMDWORD);
 }
 
 static GBOOL
@@ -250,8 +250,7 @@ CHAR audit[128];
      }
      if (sameas(args, "DEFAULTS")) {
           e8set_defaults();
-          _snprintf(audit, sizeof(audit) - 1, "%s reset all settings", u->m_pszName);
-          audit[sizeof(audit) - 1] = '\0';
+          sprintf(audit, "%.30s reset all settings", u->m_pszName);
           shocst("8BALL SETTINGS RESET", "%s", audit);
           say(u, SETDEF);
           return;
@@ -279,9 +278,8 @@ CHAR audit[128];
      }
      stzcpy(tvsetval, e8set_value((INT)n), sizeof(tvsetval));
      /* Audit Trail details must stay under 128 characters (AUDAPI.H).     */
-     _snprintf(audit, sizeof(audit) - 1, "%s: #%ld = %.60s", u->m_pszName, n,
-               tvsetval);
-     audit[sizeof(audit) - 1] = '\0';
+     sprintf(audit, "%.30s: #%ld = %.60s", u->m_pszName, n,
+             tvsetval);
      shocst("8BALL SETTING CHANGED", "%s", audit);
      say(u, SETOK);
 }
@@ -426,7 +424,7 @@ GBOOL force;
      else if (e8cfg.usekey[0] != '\0' && haskey(e8cfg.usekey) != 1) {
           say(u, NOACCESS);          /* haskey() is -1 for an unknown key    */
      }
-     else if (u->m_bSquelched) {
+     else if ((u->m_fFlags & USR_SQUELCH)) {
           say(u, SQUELCH);
      }
      else if (!e8_chanok(e8cfg.channels, u->m_pszChannel)) {
@@ -446,6 +444,6 @@ GBOOL force;
 }
 
 VOID EXPORT
-end_elw8btel(VOID)                   /* marks the end of the code, for       */
+end_anx8btel(VOID)                   /* marks the end of the code, for       */
 {                                    /* crash reports (GALEXCEP.OUT)         */
 }

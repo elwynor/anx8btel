@@ -82,3 +82,6 @@ __pycache__/
 ~$*
 Thumbs.db
 desktop.ini
+
+# Worldgroup 3.2 (Borland) build output
+GCBUILD/

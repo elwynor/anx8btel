@@ -14,6 +14,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "E8_UTIL.H"
+#ifdef __BORLANDC__                  /* Worldgroup 3.2                       */
+#define _stricmp  stricmp
+#define _strnicmp strnicmp
+#endif
 
 void
 e8_cleanq(char *dst, size_t size, const char *src, size_t maxlen)

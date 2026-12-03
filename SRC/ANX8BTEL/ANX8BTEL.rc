@@ -1,13 +1,13 @@
 /* Build 26.10.19.1 11:10PM */
-/* ELW8BTEL.rc - Windows version resource for the 8Ball module DLL.          */
-/* Keep the numbers in step with ELW8BTEL_VER_* and ELW8BTEL_VERSION        */
+/* ANX8BTEL.rc - Windows version resource for the 8Ball module DLL.          */
+/* Keep the numbers in step with ANX8BTEL_VER_* and ANX8BTEL_VERSION        */
 /* (E8_DEFS.H).                                                              */
 
 #include <winver.h>
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,0,1,0
+ PRODUCTVERSION 1,0,1,0
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0x0L
  FILEOS VOS_NT_WINDOWS32
@@ -20,12 +20,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "Elwynor Technologies"
             VALUE "FileDescription",  "8Ball for Teleconference - Magic 8-Ball for The Major BBS v10"
-            VALUE "FileVersion",      "1.0.0.0"
-            VALUE "InternalName",     "ELW8BTEL"
+            VALUE "FileVersion",      "1.0.1.0"
+            VALUE "InternalName",     "ANX8BTEL"
             VALUE "LegalCopyright",   "Copyright (c) 2026 Elwynor Technologies. Originally HOTELeconference 8Ball by Randall R. Spangler, annex.com."
-            VALUE "OriginalFilename", "ELW8BTEL.DLL"
+            VALUE "OriginalFilename", "ANX8BTEL.DLL"
             VALUE "ProductName",      "8Ball for Teleconference"
-            VALUE "ProductVersion",   "1.0.0"
+            VALUE "ProductVersion",   "1.0.1"
             VALUE "Comments",         "8Ball converted for The Major BBS v10 by Mark Laudenbach - https://github.com/laudenbachm"
         END
     END

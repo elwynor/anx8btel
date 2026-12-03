@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELW8BTEL.MSG"  */
+/*  Message-number definitions derived from "ANX8BTEL.MSG"  */
 
 #define HELP        1
 #define ASKQ        2

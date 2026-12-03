@@ -2,7 +2,7 @@
 
 ## Overview
 
-ELW8BTEL is a background module: its MDF is `UNCONDITIONAL` and `INTERNAL`,
+ANX8BTEL is a background module: its MDF is `UNCONDITIONAL` and `INTERNAL`,
 and it has no menu entry. Its init finds the Teleconference functions and
 opens its files. It then registers a startup hook (`hook_startup`), which the
 board runs after every module's init and before the main loop (WG33
@@ -12,11 +12,11 @@ Teleconference calls the module whenever a user types `8BALL ...`.
 
 | File | What it holds |
 |---|---|
-| `ELW8BTEL.CPP` | Module start-up and shut-down, the `8BALL` command, the settings editor, text variables |
+| `ANX8BTEL.CPP` | Module start-up and shut-down, the `8BALL` command, the settings editor, text variables |
 | `E8_TLC.CPP/H` | The link to the Teleconference engine |
 | `E8_SET.CPP/H` | The settings record and its descriptions |
 | `E8_UTIL.CPP/H` | Text helpers with no BBS dependencies (unit tested) |
-| `ELW8BTEL.MST` | Message template; `TOOLS/MKMSG.PY` builds `.MSG` and `.H` from it |
+| `ANX8BTEL.MST` | Message template; `TOOLS/MKMSG.PY` builds `.MSG` and `.H` from it |
 
 ## The Teleconference API used
 
@@ -76,7 +76,7 @@ contains a `%` (wgserver `MENUING.C`, `grbtxv`). So a question containing
 
 ## Settings record
 
-`ELW8BTEL.DAT` holds one 512-byte record with key `"SETTINGS"` (key 0, a
+`ANX8BTEL.DAT` holds one 512-byte record with key `"SETTINGS"` (key 0, a
 zero-terminated string). The page size is 1024. The file is created with
 `dfaCreateSpec` on first start. The record struct is packed to one byte. New
 settings take their room from `spare[]`, and an all-zero value means "as

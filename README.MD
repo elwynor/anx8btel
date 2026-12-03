@@ -1,4 +1,4 @@
-# 8Ball for Teleconference for The Major BBS v10
+# 8Ball for Teleconference for The Major BBS v10 and Worldgroup 3.2
 
 The Magic 8-Ball for the stock Major BBS v10 Teleconference. Ask it a
 question in any channel and everyone there sees the answer. That includes
@@ -7,7 +7,7 @@ users on other boards in a linked channel such as MajorLink.
 8Ball for Teleconference is a conversion of **HOTELeconference 8Ball 2.00**
 (1997) by Randall R. Spangler of annex.com. The original was an add-on for
 annex's HOTELeconference; this version works with the Teleconference that
-ships with The Major BBS v10.
+ships with The Major BBS v10 or Worldgroup 3.2.
 
 ## Features
 
@@ -30,13 +30,14 @@ ships with The Major BBS v10.
 ## Installation
 
 1. Shut down the BBS.
-2. Copy `ELW8BTEL.DLL`, `ELW8BTEL.MDF`, `ELW8BTEL.MSG` and `ELW8BTEL.RLN`
+2. Copy `ANX8BTEL.DLL`, `ANX8BTEL.MDF`, `ANX8BTEL.MSG` and `ANX8BTEL.RLN`
    from the release into the BBS folder.
 3. Start the BBS. The module loads automatically and adds `8BALL` to
    Teleconference.
 
 Teleconference (GALTELE) is required. The module is a 32-bit (Win32) DLL,
-like The Major BBS v10 itself, and runs on 64-bit Windows.
+on both platforms, and runs on 64-bit Windows. Use the files from the
+release ZIP for your platform.
 
 ## Configuration
 
@@ -52,8 +53,8 @@ the SYSOP key types `8BALL SET` to list the settings, and
 | 4 | Seconds a user waits between uses | 30 |
 | 5 | Channels it works in (comma-separated) | blank (all) |
 
-The text and answers are in `ELW8BTEL.MSG` (level 6 in the configuration
-editor). See `ELW8BTEL.RLN` for details.
+The text and answers are in `ANX8BTEL.MSG` (level 6 in the configuration
+editor). See `ANX8BTEL.RLN` for details.
 
 ## Usage
 
@@ -66,7 +67,10 @@ editor). See `ELW8BTEL.RLN` for details.
 
 ## Version Information
 
-Current version: **1.0.0**. See [CHANGELOG.MD](CHANGELOG.MD) for changes and
+This module was first released as `ELW8BTEL`; it now carries the annex.com
+`ANX` tag as `ANX8BTEL`.
+
+Current version: **1.0.1**. See [CHANGELOG.MD](CHANGELOG.MD) for changes and
 [BUILDING.MD](BUILDING.MD) to build from source.
 
 ## License

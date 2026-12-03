@@ -4,7 +4,7 @@
  *                                                                           *
  *   Copyright (C) 2026 Elwynor Technologies.                                *
  *                                                                           *
- *   The settings are kept in one record in ELW8BTEL.DAT and are changed     *
+ *   The settings are kept in one record in ANX8BTEL.DAT and are changed     *
  *   online, while the board runs, with "8BALL SET" in Teleconference.       *
  *   There are no CNF options: the defaults are in E8_SET.CPP, and they set  *
  *   up a new install and back "8BALL SET DEFAULTS".                         *
@@ -22,7 +22,7 @@
 
 #include "E8_DEFS.H"
 
-#define E8_SETFN     "ELW8BTEL.DAT"  /* the settings file                    */
+#define E8_SETFN     "ANX8BTEL.DAT"  /* the settings file                    */
 #define E8S_RECID    "SETTINGS"      /* key of the one settings record       */
 #define E8S_RECLEN   512             /* stored record size; never changes    */
 #define E8S_CHNSIZ   200             /* channel list, with its terminator    */

@@ -6,7 +6,7 @@
  *                                                                           *
  *   Loads, seeds and saves the settings record, and describes each setting  *
  *   (its label, allowed values and default) so the "8BALL SET" editor in    *
- *   ELW8BTEL.CPP can list and change them.  See E8_SET.H.                   *
+ *   ANX8BTEL.CPP can list and change them.  See E8_SET.H.                   *
  *                                                                           *
  *   Licensed under the GNU Affero General Public License v3.0.              *
  *****************************************************************************/
@@ -20,7 +20,14 @@
 typedef char e8s_fits[(sizeof(struct e8setdat) + 16 <= E8S_RECLEN) ? 1 : -1];
 
 struct e8setdat e8cfg;               /* the live settings                    */
-static DFAFILE *e8sdat = NULL;       /* ELW8BTEL.DAT                         */
+static DFAFILE *e8sdat = NULL;       /* ANX8BTEL.DAT                         */
+
+#ifdef __BORLANDC__                  /* Worldgroup 3.2                       */
+#include <io.h>
+#define SET_MISSING(f) (access((f), 0) != 0)
+#else
+#define SET_MISSING(f) (GetFileAttributesA(f) == INVALID_FILE_ATTRIBUTES)
+#endif
 
 enum { T_BOOL, T_NUM, T_KEY, T_CHAN };
 
@@ -34,7 +41,7 @@ struct setdef {
      const CHAR *label;              /* what the sysop sees                  */
 };
 
-/* The defaults live here, not in ELW8BTEL.MSG: settings are changed only  */
+/* The defaults live here, not in ANX8BTEL.MSG: settings are changed only  */
 /* online, so there is one place for them.  They seed a new install and   */
 /* back "8BALL SET DEFAULTS".                                               */
 #define OFS(f) offsetof(struct e8setdat, f)
@@ -93,7 +100,7 @@ SHORT *s;
 }
 
 static VOID
-save(VOID)                           /* write e8cfg to ELW8BTEL.DAT          */
+save(VOID)                           /* write e8cfg to ANX8BTEL.DAT          */
 {
 struct e8setrec rec;
 GBOOL ok;
@@ -114,7 +121,7 @@ GBOOL ok;
      }
      dfaRstBlk();
      if (!ok) {
-          shocst("8BALL SETTINGS NOT SAVED", "%s", "Could not write ELW8BTEL.DAT");
+          shocst("8BALL SETTINGS NOT SAVED", "%s", "Could not write ANX8BTEL.DAT");
      }
 }
 
@@ -136,7 +143,7 @@ e8set_open(VOID)
 {
 struct e8setrec rec;
 
-     if (GetFileAttributesA(E8_SETFN) == INVALID_FILE_ATTRIBUTES) {
+     if (SET_MISSING(E8_SETFN)) {
           struct dfaSegSpec seg;
           struct dfaKeySpec key;
 

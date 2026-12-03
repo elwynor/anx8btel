@@ -32,23 +32,29 @@ SDK folder (with the trailing backslash). `MBBSSDK.props` is not committed.
 
 ## Message file
 
-The module's text is in `SRC/ELW8BTEL/ELW8BTEL.MSG`, and
-`SRC/ELW8BTEL/ELW8BTEL.H` holds the matching message numbers. Both are
-generated from `ELW8BTEL.MST`, which spells control bytes as readable
+The module's text is in `SRC/ANX8BTEL/ANX8BTEL.MSG`, and
+`SRC/ANX8BTEL/ANX8BTEL.H` holds the matching message numbers. Both are
+generated from `ANX8BTEL.MST`, which spells control bytes as readable
 tokens (`<ESC>`, `<TV:NAME>`, `<TV:NAME:C:12>`, `<HEX:DB*3>`). The `.MSG` must
 keep CRLF line endings. Message numbers are assigned in file order,
 starting from 0, and the `LEVEL6` marker takes slot 0. Deploy the DLL and
-`.MSG` together; the BBS compiles `ELW8BTEL.MCV` itself.
+`.MSG` together; the BBS compiles `ANX8BTEL.MCV` itself.
 
 ## Build
 
-Open `ELW8BTEL.sln`, choose **Release** / **Win32**, and build. Or:
+Open `ANX8BTEL.sln`, choose **Release** / **Win32**, and build. Or:
 
 ```
-MSBuild.exe ELW8BTEL.sln -p:Configuration=Release -p:Platform=Win32
+MSBuild.exe ANX8BTEL.sln -p:Configuration=Release -p:Platform=Win32
 ```
 
-The DLL is written to `BUILD/Release/ELW8BTEL.dll`.
+The DLL is written to `BUILD/Release/ANX8BTEL.dll`.
+
+## Worldgroup 3.2
+
+With the Worldgroup 3.2 developer kit and Borland C++ 5.0, run
+`make -f ANX8BTEL.MAK` in `SRC\ANX8BTEL`. The same sources build both platforms;
+the few differences are under `#ifdef __BORLANDC__`.
 
 ## Tests
 
@@ -59,14 +65,14 @@ behaviour is tested on a BBS.
 
 ## Packaging a release
 
-1. Set the new version in `SRC/ELW8BTEL/E8_DEFS.H` (`ELW8BTEL_VER_*`,
-   `ELW8BTEL_VERSION`), `SRC/ELW8BTEL/ELW8BTEL.rc`, the `.MDF` and `.MST`
-   headers, and `ELW8BTEL.RLN`. Update `CHANGELOG.MD`.
+1. Set the new version in `SRC/ANX8BTEL/E8_DEFS.H` (`ANX8BTEL_VER_*`,
+   `ANX8BTEL_VERSION`), `SRC/ANX8BTEL/ANX8BTEL.rc`, the `.MDF` and `.MST`
+   headers, and `ANX8BTEL.RLN`. Update `CHANGELOG.MD`.
 2. Rebuild the Release configuration, and check that the DLL's version
-   matches `ELW8BTEL_VERSION`.
-3. Copy only the deployable files into `DIST/<version>/`: `ELW8BTEL.DLL`,
-   `ELW8BTEL.MDF`, `ELW8BTEL.MSG` and `ELW8BTEL.RLN`. Zip them as
-   `ELW8BTEL-<version>.zip`.
+   matches `ANX8BTEL_VERSION`.
+3. Copy only the deployable files into `DIST/<version>/`: `ANX8BTEL.DLL`,
+   `ANX8BTEL.MDF`, `ANX8BTEL.MSG` and `ANX8BTEL.RLN`. Zip them as
+   `ANX8BTEL-<version>.zip`.
 
 Never rebuild under a version number that has already been released.
 Bump the version instead.
@@ -74,8 +80,8 @@ Bump the version instead.
 ## Release checklist
 
 - The project builds with no errors or warnings, and the unit tests pass.
-- Version numbers are updated (`E8_DEFS.H`, `ELW8BTEL.rc`, `CHANGELOG.MD`,
-  `ELW8BTEL.RLN`).
+- Version numbers are updated (`E8_DEFS.H`, `ANX8BTEL.rc`, `CHANGELOG.MD`,
+  `ANX8BTEL.RLN`).
 - `DIST/<version>/` holds only the deployable files, and the MDF, MSG and
   RLN files have CRLF line endings.
 - The DLL's properties show the right product, version, company and

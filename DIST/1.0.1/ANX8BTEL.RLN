@@ -1,6 +1,6 @@
 
                        8Ball for Teleconference
-                   for The Major BBS v10 - version 1.0.0
+           for The Major BBS v10 and Worldgroup 3.2 - version 1.0.1
 
               Copyright (c) 2026 Elwynor Technologies.
    Originally HOTELeconference 8Ball by Randall R. Spangler, annex.com.
@@ -34,20 +34,20 @@ INSTALLING
 ----------
 
 1. Shut down the BBS.
-2. Copy ELW8BTEL.DLL, ELW8BTEL.MDF, ELW8BTEL.MSG and ELW8BTEL.RLN into the
+2. Copy ANX8BTEL.DLL, ANX8BTEL.MDF, ANX8BTEL.MSG and ANX8BTEL.RLN into the
    BBS folder.
 3. Start the BBS.  The module loads by itself (it has no menu entry) and
    adds the 8BALL command to Teleconference.  The Audit Trail shows
-   "8BALL FOR TELECONFERENCE  v1.0.0 loaded (command 8BALL)".
+   "8BALL FOR TELECONFERENCE  v1.0.1 loaded (command 8BALL)".
 
 The module needs Teleconference (GALTELE).  If Teleconference isn't
 installed, the Audit Trail says "8BALL NOT STARTED" with the version and
 the reason, and the rest of the board runs as normal.
 
-The settings file, ELW8BTEL.DAT, is created on the first start.
+The settings file, ANX8BTEL.DAT, is created on the first start.
 
-The module is a 32-bit (Win32) DLL, like The Major BBS v10 itself.  It runs
-on 64-bit Windows.
+The module is a 32-bit (Win32) DLL on both platforms.  It runs on 64-bit
+Windows.
 
 
 SETTINGS (SYSOPS)
@@ -84,7 +84,7 @@ Users who are squelched in Teleconference can't use the 8-Ball.
 CHANGING THE TEXT AND ANSWERS
 -----------------------------
 
-All text is in ELW8BTEL.MSG (configuration editor, level 6).  Values are
+All text is in ANX8BTEL.MSG (configuration editor, level 6).  Values are
 named text variables (E8B_QUESTION, E8B_ANSWER and so on), so the text
 can be reworded freely.  Changes to the .MSG take effect after the BBS is
 restarted.
@@ -102,12 +102,22 @@ PUBQ and PUBNQ are the line the channel sees.  Keep them to one plain
 line: boards on the other end of a link may not show colors the way yours
 does.
 
-Note: copying a new ELW8BTEL.MSG over the old one replaces any text you
+Note: copying a new ANX8BTEL.MSG over the old one replaces any text you
 changed in it.
 
 
 VERSION HISTORY
 ---------------
+
+1.0.1 (3 December 2026)
+
+  Renamed from ELW8BTEL to the annex.com "ANX" tag (3 December 2026).
+  To keep your settings, copy ELW8BTEL.DAT to ANX8BTEL.DAT before
+  starting the BBS, and remove ELW8BTEL.DLL, ELW8BTEL.MDF, ELW8BTEL.MSG
+  and ELW8BTEL.MCV.  Copy any text you changed into ANX8BTEL.MSG.
+  Users who are not squelched are no longer told that they are.
+  A Worldgroup 3.2 build was added.  The Teleconference's own message
+  file is now selected while lines are sent to it.
 
 1.0.0 (19 October 2026)
 

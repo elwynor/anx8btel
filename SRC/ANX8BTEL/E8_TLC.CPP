@@ -10,6 +10,9 @@
  *   Licensed under the GNU Affero General Public License v3.0.              *
  *****************************************************************************/
 
+#ifdef __BORLANDC__                  /* Worldgroup 3.2                       */
+#include <windows.h>                 /* LoadLibrary and GetProcAddress       */
+#endif
 #include "E8_TLC.H"
 
 /* Function shapes, copied from TLCAPIC.H.  The engine exports them as C    */
@@ -30,6 +33,7 @@ static PINIT     pinit = NULL;
 static PCMDREG   pcmdreg = NULL;
 static PUSRSEND  pusrsend = NULL;
 static PCHNSENDB pchnsendb = NULL;
+static HMCVFILE *pmsgtlc = NULL;     /* GALTELE.MCV, as the engine has it    */
 static CHAR      bnderr[80] = "";
 
 static FARPROC
@@ -38,8 +42,7 @@ find(HMODULE h, const CHAR *name)    /* one export, noting a missing one     */
 FARPROC p = GetProcAddress(h, name);
 
      if (p == NULL && bnderr[0] == '\0') {
-          _snprintf(bnderr, sizeof(bnderr) - 1, "GALTELE.DLL has no %s", name);
-          bnderr[sizeof(bnderr) - 1] = '\0';
+          sprintf(bnderr, "GALTELE.DLL has no %.55s", name);
      }
      return(p);
 }
@@ -61,6 +64,7 @@ HMODULE h;
      pcmdreg = (PCMDREG)find(h, "_tlcCommandRegister");
      pusrsend = (PUSRSEND)find(h, "_tlcUserSendText");
      pchnsendb = (PCHNSENDB)find(h, "_tlcChannelPublicSendBut");
+     pmsgtlc = (HMCVFILE *)find(h, "_msgTlc");
      if (bnderr[0] != '\0') {
           return(FALSE);
      }
@@ -95,22 +99,34 @@ GBOOL
 e8tlc_chansendbut(const CHAR *channel, const CHAR *from, const CHAR *text,
                   SHORT type, const CHAR *notuser)
 {
-     if (pchnsendb == NULL) {
+GBOOL ok;
+
+     if (pchnsendb == NULL || pmsgtlc == NULL) {
           return(FALSE);
      }
+     /* The engine words each line with prfmsg() from whichever message     */
+     /* file is current, so its own must be selected while it sends.        */
      /* Message number 0 means "use the Teleconference's own wording".  Any */
      /* other number would be looked up in the RECEIVING board's           */
      /* GALTELE.MSG, which is different on every board.                     */
-     return(pchnsendb(channel, from, NULL, text, type, 0, NULL, NULL, NULL,
-                      notuser, NULL));
+     setmbk(*pmsgtlc);
+     ok = pchnsendb(channel, from, NULL, text, type, 0, NULL, NULL, NULL,
+                      notuser, NULL);
+     rstmbk();
+     return(ok);
 }
 
 GBOOL
 e8tlc_usersend(const CHAR *userid, const CHAR *from, const CHAR *text,
                SHORT type)
 {
-     if (pusrsend == NULL) {
+GBOOL ok;
+
+     if (pusrsend == NULL || pmsgtlc == NULL) {
           return(FALSE);
      }
-     return(pusrsend(userid, from, NULL, text, type, 0, NULL, NULL, NULL));
+     setmbk(*pmsgtlc);
+     ok = pusrsend(userid, from, NULL, text, type, 0, NULL, NULL, NULL);
+     rstmbk();
+     return(ok);
 }

@@ -16,9 +16,9 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{6B9DF141-E3CA-42F1-9CFB-86B40F06BAAD}</ProjectGuid>
-    <RootNamespace>ELW8BTEL</RootNamespace>
+    <RootNamespace>ANX8BTEL</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>ELW8BTEL</ProjectName>
+    <ProjectName>ANX8BTEL</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -75,7 +75,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(MbbsSdkDir)lib\importlibs;$(MbbsSdkDir)lib\v10</AdditionalLibraryDirectories>
       <AdditionalDependencies>wgserver_lib.lib;galgsbl_lib.lib</AdditionalDependencies>
-      <ModuleDefinitionFile>ELW8BTEL_EXP.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>ANX8BTEL_EXP.DEF</ModuleDefinitionFile>
       <!-- Store only the PDB file name in the DLL, not a local build path. -->
       <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
       <OptimizeReferences>false</OptimizeReferences>
@@ -101,7 +101,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(MbbsSdkDir)lib\importlibs;$(MbbsSdkDir)lib\v10</AdditionalLibraryDirectories>
       <AdditionalDependencies>wgserver_lib.lib;galgsbl_lib.lib</AdditionalDependencies>
-      <ModuleDefinitionFile>ELW8BTEL_EXP.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>ANX8BTEL_EXP.DEF</ModuleDefinitionFile>
       <!-- Store only the PDB file name in the DLL, not a local build path. -->
       <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
     </Link>
@@ -111,22 +111,22 @@
     <ClInclude Include="E8_SET.H" />
     <ClInclude Include="E8_TLC.H" />
     <ClInclude Include="E8_UTIL.H" />
-    <ClInclude Include="ELW8BTEL.H" />
+    <ClInclude Include="ANX8BTEL.H" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ELW8BTEL.CPP" />
+    <ClCompile Include="ANX8BTEL.CPP" />
     <ClCompile Include="E8_SET.CPP" />
     <ClCompile Include="E8_TLC.CPP" />
     <ClCompile Include="E8_UTIL.CPP" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="ELW8BTEL.rc" />
+    <ResourceCompile Include="ANX8BTEL.rc" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ELW8BTEL.MST" />
-    <None Include="ELW8BTEL.MSG" />
-    <None Include="ELW8BTEL.MDF" />
-    <None Include="ELW8BTEL_EXP.DEF" />
+    <None Include="ANX8BTEL.MST" />
+    <None Include="ANX8BTEL.MSG" />
+    <None Include="ANX8BTEL.MDF" />
+    <None Include="ANX8BTEL_EXP.DEF" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,10 +1,12 @@
-; ELW8BTEL.MDF - 8Ball for Teleconference v1.0.0 for The Major BBS v10
+; ANX8BTEL.MDF - 8Ball for Teleconference v1.0.1 for The Major BBS v10 and Worldgroup 3.2
 ; Copyright (c) 2026 Elwynor Technologies
 ; Originally HOTELeconference 8Ball by Randall R. Spangler, annex.com
 
 Module Name: 8Ball for Teleconference
 
 Developer: Elwynor Technologies
+
+Original Developer: annex.com
 
 UNCONDITIONAL
 INTERNAL
@@ -14,10 +16,10 @@ Replaces:
 
 Install:
 
-Online user manual: ELW8BTEL.RLN
+Online user manual: ANX8BTEL.RLN
 
-DLLs: ELW8BTEL
-MSGs: ELW8BTEL
+DLLs: ANX8BTEL
+MSGs: ANX8BTEL
 
 Btrieve page size: 1024
 Btrieve files:     1
